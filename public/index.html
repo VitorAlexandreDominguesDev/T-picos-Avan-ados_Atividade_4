@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Exibição de Escudos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js" defer></script>
+</head>
+
+<body>
+    <header class="banner">
+        <div class="banner-left">
+            <h1>⚽ Escudo Misterioso</h1>
+            <p class="subtitle">Adivinhe o time e suba no ranking!</p>
+        </div>
+        <div id="player-area" class="banner-right">
+            <input id="nameInput" type="text" placeholder="Seu apelido" />
+            <button id="joinBtn">Entrar</button>
+            <span id="youInfo" style="display:none; margin-left:10px;"></span>
+        </div>
+    </header>
+
+    <main id="main">
+        <section id="container" class="card">
+            <div class="escudo-wrap">
+                <img id="escudo" src="" alt="Escudo aparecerá aqui">
+            </div>
+
+            <div id="guessArea">
+                <input id="guessInput" type="text" placeholder="Digite o nome do time" disabled />
+                <button id="guessBtn" disabled>Enviar</button>
+                <div id="message" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <aside id="ranking" class="card">
+            <h3>🏆 Ranking</h3>
+            <ol id="rankingList"></ol>
+            <div class="legend">Dica: acertos somam +1 ponto</div>
+        </aside>
+    </main>
+</body>
+
+</html>
